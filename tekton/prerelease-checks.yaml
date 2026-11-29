@@ -39,7 +39,7 @@ spec:
         value: $(params.releaseBucket)
   steps:
     - name: check-git-tag
-      image: ghcr.io/wolfi-dev/git:alpine@sha256:e2fd59ab7a6830ab7a5b3d83802adc7c58f8953998ac951a50f3be856c590835
+      image: ghcr.io/wolfi-dev/git:alpine@sha256:cbf892fefb42bb633266ba05ea8135055c7dba817af7050ac6d0fab7ee40211c
       script: |
         echo "Checking git tag"
         # Look for the tag in the list of tags
