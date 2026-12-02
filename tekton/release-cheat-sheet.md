@@ -4,82 +4,50 @@ These steps provide a no-frills guide to performing an official release
 of Tekton Dashboard. To follow these steps you'll need a checkout of
 the dashboard repo, a terminal window and a text editor.
 
-1. [Setup a context to connect to the release cluster](#setup-context) if you haven't already.
+1. Select the commit you would like to build the release from on the [`main` branch](https://github.com/tektoncd/dashboard/commits/main), usually the most recent commit
 
-1. `cd` to root of Dashboard git checkout.
+2. Create a release branch named `release-v<version number>.x`, e.g. `release-v0.75.x`, from that commit
 
-1. Select the commit you would like to build the release from, most likely the
-   most recent commit at https://github.com/tektoncd/dashboard/commits/main
-   and note the commit's hash.
+   For LTS releases, add the `-lts` suffix to the branch name, e.g. `release-v0.74.x-lts`
 
-1. Create environment variables for bash scripts in later steps.
+   Pipelines-as-Code automatically detects the branch creation and triggers the release pipeline ( `.tekton/release.yaml` ). The version is derived from the branch name (e.g. `release-v0.75.x` → `v0.75.0` ).
 
-    ```bash
-    TEKTON_VERSION=# Example: v0.19.0
-    TEKTON_RELEASE_GIT_SHA=# SHA of the release to be released
+3. Monitor the PipelineRun on the [Tekton Dashboard](https://tekton.infra.tekton.dev/#/namespaces/releases-dashboard/pipelineruns) or via `tkn pac logs -n releases-dashboard -L`.
+
+4. Once the PipelineRun is complete, check the `report-bucket` Task for published manifest URLs:
+
+    ```
+    Read-only: https://infra.tekton.dev/tekton-releases/dashboard/previous/v0.75.0/release.yaml
+    Read/write: https://infra.tekton.dev/tekton-releases/dashboard/previous/v0.75.0/release-full.yaml
     ```
 
-1. Confirm commit SHA matches what you want to release.
-
-    ```bash
-    git show $TEKTON_RELEASE_GIT_SHA
-    ```
-
-1. Create a workspace template file:
-
-   ```bash
-   cat <<EOF > workspace-template.yaml
-   spec:
-     accessModes:
-     - ReadWriteOnce
-     resources:
-       requests:
-         storage: 5Gi
-   EOF
-   ```
-
-1. Execute the release pipeline.
-
-   **If you are back-porting include this flag: `--param=releaseAsLatest="false"`**
-
-    ```bash
-    tkn --context tekton-ci-cd pipeline start dashboard-release \
-      --serviceaccount=release-right-meow \
-      --param=gitRevision="${TEKTON_RELEASE_GIT_SHA}" \
-      --param=imageRegistry=ghcr.io \
-      --param=imageRegistryPath=tektoncd/dashboard \
-      --param=imageRegistryRegions="" \
-      --param=imageRegistryUser="tekton-robot" \
-      --param=koExtraArgs="" \
-      --param=serviceAccountImagesPath=credentials \
-      --param=versionTag="${TEKTON_VERSION}" \
-      --param=releaseBucket=tekton-releases \
-      --workspace name=release-secret,secret=oci-release-secret \
-      --workspace name=release-images-secret,secret=ghcr-creds \
-      --workspace name=workarea,volumeClaimTemplateFile=workspace-template.yaml
-    ```
-
-1. Watch logs of dashboard-release.
-
-1. Once the PipelineRun is complete, check its results:
-
-    ```bash
-    tkn --context tekton-ci-cd pr describe <pipeline-run-name>
-
-    (...)
-    📝 Results
-
-    NAME             VALUE
-    ∙ commit-sha     41751e228930c03a1e310d548bc2c529747ca423
-    ∙ release-file   https://infra.tekton.dev/tekton-releases/dashboard/previous/v0.61.0/release.yaml
-    ∙ release-file-full   https://infra.tekton.dev/tekton-releases/dashboard/previous/v0.61.0/release-full.yaml
-    (...)
-    ```
-
-    The `commit-sha` should match `$TEKTON_RELEASE_GIT_SHA`.
     The URLs can be opened in the browser or via `curl` to download the release manifests.
 
-4. The YAMLs are now released! Anyone installing Tekton Dashboard will now get the new version. Time to create a new GitHub release announcement
+5. The YAMLs and image(s) are now released! Anyone installing Tekton Dashboard `latest` will now get the new version. Time to create a new GitHub release announcement.
+
+## Create a patch release
+
+Sometimes we'll find bugs that we want to backport fixes for into previous releases
+or discover things that were missing from a release that are required by upstream
+consumers of a project. In that case we'll make a patch release. To make one:
+
+1. On the PR for the change you want to backport add a comment:
+   ```
+   /cherrypick <branch>
+   ```
+   where `<branch>` is the target release branch.
+   For example, to backport a fix to v0.43.x:
+   ```
+   /cherrypick release-v0.43.x-lts
+   ```
+   This will create a new PR cherry picking the relevant change onto the target branch.
+2. Review the PR as normal
+3. Repeat steps above for any other changes to be backported
+
+> [!NOTE]
+> Patch releases are automatically triggered by Pipelines-as-Code on pushes to existing release branches.
+>
+> Once the change is merged, follow steps 3 to 5 from the main release instructions above.
 
 ## Create a release announcement
 
@@ -100,13 +68,6 @@ Creating the release announcement is currently a manual process but will be auto
 1. Once the release notes are ready, un-check the "This is a pre-release" checkbox since you're making a legit for-reals release!
 
 1. Publish the GitHub release once all notes are correct and in order.
-
-1. Create a branch for the release named `release-v<version number>.x`, e.g. [`release-v0.28.x`](https://github.com/tektoncd/dashboard/tree/release-v0.28.x)
-   and push it to the repo https://github.com/tektoncd/dashboard.
-   (This can be done on the Github UI.)
-   Make sure to fetch the commit specified in `TEKTON_RELEASE_GIT_SHA` to create the released branch.
-
-   For LTS releases the branch should be named `release-v<version number>.x-lts`, e.g. [`release-v0.32.x-lts`](https://github.com/tektoncd/dashboard/tree/release-v0.32.x-lts).
 
 ## Post-release tasks
 
@@ -147,6 +108,7 @@ Congratulations, you're done!
 ## Setup context
 
 1. Configure `kubectl` to connect to the cluster:
+
     ```bash
     oci ce cluster create-kubeconfig --cluster-id $CLUSTER_OCID --file $HOME/.kube/config --region $CLUSTER_REGION --token-version 2.0.0 --kube-endpoint PUBLIC_ENDPOINT
     ```
