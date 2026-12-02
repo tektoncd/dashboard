@@ -51,7 +51,7 @@ function install_pipelines() {
   local version=$1
 
   echo ">> Deploying Tekton Pipelines ($version)"
-  kubectl apply --filename "https://github.com/tektoncd/pipeline/releases/download/$version/release.yaml" || fail_test "Tekton Pipelines installation failed"
+  kubectl apply --filename "https://infra.tekton.dev/tekton-releases/pipeline/previous/$version/release.yaml" || fail_test "Tekton Pipelines installation failed"
 
   # Make sure that everything is cleaned up in the current namespace.
   for res in tasks pipelines taskruns pipelineruns; do
@@ -66,8 +66,8 @@ function install_triggers() {
   local version=$1
 
   echo ">> Deploying Tekton Triggers ($version)"
-  kubectl apply --filename "https://github.com/tektoncd/triggers/releases/download/$version/release.yaml" || fail_test "Tekton Triggers installation failed"
-  kubectl apply --filename "https://github.com/tektoncd/triggers/releases/download/$version/interceptors.yaml" || fail_test "Tekton Triggers interceptors installation failed"
+  kubectl apply --filename "https://infra.tekton.dev/tekton-releases/triggers/previous/$version/release.yaml" || fail_test "Tekton Triggers installation failed"
+  kubectl apply --filename "https://infra.tekton.dev/tekton-releases/triggers/previous/$version/interceptors.yaml" || fail_test "Tekton Triggers interceptors installation failed"
 
   # Wait for pods to be running in the namespaces we are deploying to
   wait_until_pods_running tekton-pipelines || fail_test "Tekton Triggers did not come up"
