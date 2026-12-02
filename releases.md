@@ -45,6 +45,15 @@ Further documentation available:
 
 ## Releases
 
+### v0.75
+
+- **Latest Release**: [v0.75.0][v0-75-0] (2026-12-02) ([docs][v0-75-0-docs])
+- **Initial Release**: [v0.75.0][v0-75-0] (2026-12-02)
+- **End of Life**: 2027-01-01
+- **Patch Releases**: [v0.75.0][v0-75-0]
+- **Supported Pipelines Releases**: v1.18.x LTS, v1.19.x
+- **Supported Triggers Releases**: v0.38.x LTS
+
 ### v0.74 (LTS)
 
 - **Latest Release**: [v0.74.0][v0-74-0] (2026-11-02) ([docs][v0-74-0-docs])
@@ -95,11 +104,13 @@ Older releases are EOL and available on [GitHub][tekton-dashboard-releases].
 [release-notes-standards]:
     https://github.com/tektoncd/community/blob/main/standards.md#release-notes
 
+[v0-75-0]: https://github.com/tektoncd/dashboard/releases/tag/v0.75.0
 [v0-74-0]: https://github.com/tektoncd/dashboard/releases/tag/v0.74.0
 [v0-71-0]: https://github.com/tektoncd/dashboard/releases/tag/v0.71.0
 [v0-68-0]: https://github.com/tektoncd/dashboard/releases/tag/v0.68.0
 [v0-65-0]: https://github.com/tektoncd/dashboard/releases/tag/v0.65.0
 
+[v0-75-0-docs]: https://github.com/tektoncd/dashboard/tree/v0.75.0/docs#tekton-dashboard
 [v0-74-0-docs]: https://github.com/tektoncd/dashboard/tree/v0.74.0/docs#tekton-dashboard
 [v0-71-0-docs]: https://github.com/tektoncd/dashboard/tree/v0.71.0/docs#tekton-dashboard
 [v0-68-0-docs]: https://github.com/tektoncd/dashboard/tree/v0.68.0/docs#tekton-dashboard
