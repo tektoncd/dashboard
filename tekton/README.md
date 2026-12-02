@@ -11,7 +11,6 @@ that we use.
 
 - [Tekton Dashboard CI/CD](#tekton-dashboard-cicd)
   - [Create an official release](#create-an-official-release)
-  - [Create a patch release](#create-a-patch-release)
   - [Nightly builds](#nightly-builds)
   - [Setup](#setup)
     - [Install Tekton](#install-tekton)
@@ -23,27 +22,6 @@ that we use.
 ## Create an official release
 
 To create an official release, follow the steps in the [release-cheat-sheet](./release-cheat-sheet.md)
-
-## Create a patch release
-
-Sometimes we'll find bugs that we want to backport fixes for into previous releases
-or discover things that were missing from a release that are required by upstream
-consumers of a project. In that case we'll make a patch release. To make one:
-
-1. On the PR for the change you want to backport add a comment:
-   ```
-   /cherrypick <branch>
-   ```
-   where `<branch>` is the target release branch.
-   For example, to backport a fix to v0.43.x:
-   ```
-   /cherrypick release-v0.43.x-lts
-   ```
-   This will create a new PR cherry picking the relevant change onto the target branch.
-1. Review the PR as normal
-1. Repeat steps above for any other changes to be backported
-1. [Create an official release](#create-an-official-release) for the patch, with the
-   [patch version incremented](https://semver.org/)
 
 ## Nightly builds
 
@@ -63,8 +41,8 @@ If you need to manually trigger a nightly build:
 To start from scratch and use these `Pipeline`s and `Task`s:
 
 1. [Install Tekton](#install-tekton)
-1. [Setup the Tasks and Pipelines](#install-tasks-and-pipelines)
-1. [Create the required service account + secrets](#service-account-and-secrets)
+2. [Setup the Pipeline](#install-pipeline)
+3. [Create the required service account + secrets](#service-account-and-secrets)
 
 ### Install Tekton
 
