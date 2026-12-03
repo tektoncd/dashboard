@@ -20,7 +20,6 @@ import {
   TextInput,
   usePrefix
 } from '@carbon/react';
-import './LabelsWithOverflow.scss';
 import { urls } from '@tektoncd/dashboard-utils';
 import Link from '../Link';
 
