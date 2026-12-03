@@ -33,11 +33,15 @@ export default defineConfig(({ mode }) => ({
     target: 'es2022'
   },
   css: {
-    devSourcemap: true,
     preprocessorOptions: {
       scss: {
         quietDeps: true
       }
+    }
+  },
+  dev: {
+    sourceMap: {
+      css: true
     }
   },
   plugins: [react({ devTarget: 'es2022' }), yaml()],
