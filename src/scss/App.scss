@@ -36,6 +36,7 @@ limitations under the License.
 @use '@tektoncd/dashboard-components/src/components/DotSpinner/DotSpinner';
 @use '@tektoncd/dashboard-components/src/components/KeyValueList/KeyValueList';
 @use '@tektoncd/dashboard-components/src/components/LabelFilter/LabelFilter';
+@use '@tektoncd/dashboard-components/src/components/LabelsWithOverflow/LabelsWithOverflow';
 @use '@tektoncd/dashboard-components/src/components/Loading/Loading';
 @use '@tektoncd/dashboard-components/src/components/Log/Log';
 @use '@tektoncd/dashboard-components/src/components/LogFormat/LogFormat';

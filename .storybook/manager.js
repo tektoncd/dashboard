@@ -1,5 +1,5 @@
 /*
-Copyright 2020-2025 The Tekton Authors
+Copyright 2020-2026 The Tekton Authors
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
@@ -16,11 +16,15 @@ import { addons } from 'storybook/manager-api';
 import theme from './theme.js';
 
 addons.setConfig({
-  enableShortcuts: true,
+  ui: {
+    enableShortcuts: true
+  },
   isFullScreen: false,
-  panelPosition: 'bottom',
-  showNav: true,
-  showPanel: true,
+  layout: {
+    panelPosition: 'bottom',
+    showNav: true,
+    showPanel: true
+  },
   sidebar: {
     collapsedRoots: ['containers', 'experimental'],
     showRoots: true

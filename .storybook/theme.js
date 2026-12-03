@@ -1,5 +1,5 @@
 /*
-Copyright 2020-2025 The Tekton Authors
+Copyright 2020-2026 The Tekton Authors
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
@@ -16,8 +16,6 @@ import { create } from 'storybook/theming/create';
 import PackageInfo from '../packages/components/package.json';
 
 export default create({
-  base: 'light',
-
   brandTitle: `Tekton Dashboard packages @${PackageInfo.version}`,
   brandUrl: 'https://github.com/tektoncd/dashboard/tree/main/packages'
 });
