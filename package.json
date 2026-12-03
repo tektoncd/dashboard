@@ -56,7 +56,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-istanbul": "^5.1.2",
     "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-import-resolver-node": "^0.4.0",
     "eslint-plugin-cypress": "^6.4.4",
     "eslint-plugin-depend": "^1.5.0",
