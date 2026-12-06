@@ -16,7 +16,7 @@
 ARG CHROME_VERSION='156.0.8078.79-1'
 ARG NODE_VERSION='26.13.0'
 
-FROM cypress/factory@sha256:e6c114dc0aed59ce56227cc895182aa5fc2034505f90bc4daca399a0a2117fe4
+FROM cypress/factory@sha256:0cf282696c7275200f674639a807ae9814b85c3b21aa0dc27c528ba7bdf83ae6
 
 LABEL maintainer="Tekton Authors <tekton-dev@googlegroups.com>"
 LABEL org.opencontainers.image.source=https://github.com/tektoncd/dashboard/tree/main/packages/e2e/base-image

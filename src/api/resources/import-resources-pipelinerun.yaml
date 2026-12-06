@@ -57,7 +57,7 @@ spec:
             - name: repo
           steps:
             - name: clone
-              image: ghcr.io/wolfi-dev/git:alpine@sha256:cbf892fefb42bb633266ba05ea8135055c7dba817af7050ac6d0fab7ee40211c
+              image: ghcr.io/wolfi-dev/git:alpine@sha256:f8c66fcf58e088ae6139cf444497f5cf03d4bb7eef6b70003fde9936abeb2e46
               env:
                 - name: PARAM_URL
                   value: $(params.repositoryURL)
