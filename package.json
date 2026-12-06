@@ -70,7 +70,7 @@
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
     "msw": "^3.0.8",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "rollup-plugin-visualizer": "^7.3.0",
     "sass-embedded": "^1.108.2",
     "storybook": "^10.6.9",
