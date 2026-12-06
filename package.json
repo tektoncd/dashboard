@@ -45,7 +45,7 @@
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^9.39.5",
-    "@formatjs/cli": "^6.23.1",
+    "@formatjs/cli": "^6.23.2",
     "@rollup/plugin-yaml": "^5.0.1",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-links": "^10.6.9",
