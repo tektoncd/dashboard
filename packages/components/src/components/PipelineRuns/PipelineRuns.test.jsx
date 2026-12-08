@@ -60,6 +60,76 @@ describe('PipelineRuns', () => {
     expect(queryByText(/A custom value/i)).toBeTruthy();
   });
 
+  it('renders the source of runs created by Pipelines-as-Code', () => {
+    const { getByText, getByTitle, queryByText } = renderWithRouter(
+      <PipelineRuns
+        columns={['run', 'source']}
+        pipelineRuns={[
+          {
+            metadata: {
+              annotations: {
+                'pipelinesascode.tekton.dev/git-provider': 'github',
+                'pipelinesascode.tekton.dev/pull-request': '42',
+                'pipelinesascode.tekton.dev/repo-url':
+                  'https://github.com/org/repo',
+                'pipelinesascode.tekton.dev/sender': 'octocat',
+                'pipelinesascode.tekton.dev/sha': 'a51d20c7847dde8998f8',
+                'pipelinesascode.tekton.dev/sha-title':
+                  'fix(inbox): keep drafts',
+                'pipelinesascode.tekton.dev/sha-url':
+                  'https://github.com/org/repo/commit/a51d20c7847dde8998f8',
+                'pipelinesascode.tekton.dev/source-branch': 'feature/inbox'
+              },
+              labels: {
+                'pipelinesascode.tekton.dev/sender': 'octocat'
+              },
+              name: 'pacRun',
+              namespace: 'default',
+              uid: 'pacRun-id'
+            },
+            spec: {}
+          },
+          {
+            metadata: {
+              annotations: {
+                'pipelinesascode.tekton.dev/sender': 'hubot',
+                'pipelinesascode.tekton.dev/sha': 'b7e3f1a09c2d4e5f6a7b',
+                'pipelinesascode.tekton.dev/source-branch': 'main'
+              },
+              name: 'pushRun',
+              namespace: 'default',
+              uid: 'pushRun-id'
+            },
+            spec: {}
+          },
+          {
+            metadata: {
+              name: 'otherRun',
+              namespace: 'default',
+              uid: 'otherRun-id'
+            },
+            spec: {}
+          }
+        ]}
+      />
+    );
+
+    expect(queryByText('Source')).toBeTruthy();
+    expect(getByText('fix(inbox): keep drafts').closest('a').href).toEqual(
+      'https://github.com/org/repo/commit/a51d20c7847dde8998f8'
+    );
+    expect(getByText('#42').closest('a').href).toEqual(
+      'https://github.com/org/repo/pull/42'
+    );
+    expect(queryByText('feature/inbox')).toBeFalsy();
+    expect(getByTitle('Pull request #42 from feature/inbox')).toBeTruthy();
+    expect(queryByText('main')).toBeTruthy();
+    expect(getByText('octocat').closest('a').href).toMatch(
+      '/namespaces/default/pipelineruns?labelSelector=pipelinesascode.tekton.dev%2Fsender%3Doctocat'
+    );
+    expect(queryByText('-')).toBeTruthy();
+  });
+
   it('renders custom column headers', () => {
     const { queryByText } = render(
       <PipelineRuns

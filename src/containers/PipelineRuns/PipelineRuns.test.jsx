@@ -153,6 +153,61 @@ describe('PipelineRuns container', () => {
     ).toBeTruthy();
   });
 
+  it('shows the source column for Pipelines-as-Code runs', async () => {
+    PipelineRunsAPI.usePipelineRuns.mockImplementation(() => ({
+      data: [
+        ...pipelineRuns,
+        {
+          status: {
+            startTime: '2',
+            conditions: [
+              { reason: 'Completed', status: 'True', type: 'Succeeded' }
+            ]
+          },
+          metadata: {
+            annotations: {
+              'pipelinesascode.tekton.dev/sender': 'octocat',
+              'pipelinesascode.tekton.dev/sha': 'a51d20c7847dde8998f8',
+              'pipelinesascode.tekton.dev/sha-title': 'fix(inbox): keep drafts',
+              'pipelinesascode.tekton.dev/source-branch': 'feature/inbox'
+            },
+            name: 'pipelineRunFromPipelinesAsCode',
+            namespace: 'namespace-1',
+            uid: 'pipelineRunFromPipelinesAsCode-id'
+          },
+          spec: { pipelineSpec: {} }
+        }
+      ]
+    }));
+
+    const { getByText, queryByText } = renderWithRouter(
+      <PipelineRunsContainer />,
+      {
+        path: paths.pipelineRuns.all(),
+        route: urls.pipelineRuns.all()
+      }
+    );
+
+    await waitFor(() => getByText('pipelineRunFromPipelinesAsCode'));
+    expect(queryByText('Source')).toBeTruthy();
+    expect(queryByText('fix(inbox): keep drafts')).toBeTruthy();
+    expect(queryByText('feature/inbox')).toBeTruthy();
+    expect(queryByText('octocat')).toBeTruthy();
+  });
+
+  it('hides the source column when no run is from Pipelines-as-Code', async () => {
+    const { getByText, queryByText } = renderWithRouter(
+      <PipelineRunsContainer />,
+      {
+        path: paths.pipelineRuns.all(),
+        route: urls.pipelineRuns.all()
+      }
+    );
+
+    await waitFor(() => getByText('pipelineRunWithTwoLabels'));
+    expect(queryByText('Source')).toBeFalsy();
+  });
+
   it('Creation, deletion and stop events are possible when not in read-only mode', async () => {
     vi.spyOn(API, 'useIsReadOnly').mockImplementation(() => false);
 
