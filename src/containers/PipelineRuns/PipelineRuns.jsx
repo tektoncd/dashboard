@@ -26,6 +26,7 @@ import {
   ALL_NAMESPACES,
   generateId,
   getFilters,
+  getPipelinesAsCodeInfo,
   getStatus,
   getStatusFilter,
   getStatusFilterHandler,
@@ -390,6 +391,10 @@ export function PipelineRuns() {
     />
   );
 
+  const hasPipelinesAsCodeRuns = pipelineRuns.some(run =>
+    getPipelinesAsCodeInfo(run)
+  );
+
   return (
     <ListPageLayout
       error={getError()}
@@ -406,6 +411,11 @@ export function PipelineRuns() {
         <>
           <PipelineRunsList
             batchActionButtons={batchActionButtons}
+            columns={
+              hasPipelinesAsCodeRuns
+                ? ['run', 'source', 'status', 'pipeline', 'time']
+                : undefined
+            }
             filters={filtersUI}
             getRunActions={pipelineRunActions}
             loading={isLoadingPipelineRuns}
