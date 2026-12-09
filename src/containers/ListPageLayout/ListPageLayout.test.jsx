@@ -19,13 +19,13 @@ describe('ListPageLayout', () => {
     const { queryByLabelText } = renderWithRouter(
       <ListPageLayout>{() => {}}</ListPageLayout>
     );
-    expect(queryByLabelText(/Input a label filter/i)).toBeFalsy();
+    expect(queryByLabelText(/labelKey:labelValue/)).toBeFalsy();
   });
 
   it('renders LabelFilter input when filters prop is provided', () => {
     const { getAllByLabelText } = renderWithRouter(
       <ListPageLayout filters={[]}>{() => {}}</ListPageLayout>
     );
-    expect(getAllByLabelText(/Input a label filter/i)[0]).toBeTruthy();
+    expect(getAllByLabelText(/labelKey:labelValue/)[0]).toBeTruthy();
   });
 });

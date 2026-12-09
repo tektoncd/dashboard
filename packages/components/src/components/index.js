@@ -25,6 +25,7 @@ export { default as FormattedDuration } from './FormattedDuration';
 export { default as Icons } from './Icons';
 export { default as KeyValueList } from './KeyValueList';
 export { default as LabelFilter } from './LabelFilter';
+export { default as PropertyFilter } from './PropertyFilter';
 export { default as Link } from './Link';
 export { default as Loading } from './Loading';
 export { default as Log } from './Log';

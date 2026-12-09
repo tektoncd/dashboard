@@ -63,6 +63,7 @@ export const ListPageLayout = ({
           filters={filters}
           location={location}
           navigate={navigate}
+          resources={resources}
         />
       )}
       {error && (
