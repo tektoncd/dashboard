@@ -26,7 +26,7 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: agilepathway/label-checker@92769f9416da90b9ca8d0153bfd9263a91c6cc55 # v2.1.9
+      - uses: agilepathway/label-checker@769886eb68aeb0160b80c4b8ab5445cadf0c38c7 # v2.1.22
         with:
           prefix_mode: true
           one_of: "kind/"
