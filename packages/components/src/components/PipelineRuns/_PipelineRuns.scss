@@ -14,6 +14,35 @@ limitations under the License.
 @use '@carbon/react/scss/config' as *;
 @use '@carbon/react/scss/type' as *;
 
+.tkn--pipelinerun-source .tkn--table--sub {
+  display: grid;
+  grid-auto-columns: minmax(auto, max-content);
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: start;
+  column-gap: 1rem;
+
+  .tkn--pipelinerun-source-pull-request {
+    overflow: visible;
+  }
+}
+
+.tkn--pipelinerun-source-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  a {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+  }
+}
+
 .tkn--definition .tkn--status {
   display: flex;
 
