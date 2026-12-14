@@ -46,7 +46,7 @@
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^9.39.5",
     "@formatjs/cli": "^6.23.2",
-    "@rollup/plugin-yaml": "^5.0.1",
+    "@rollup/plugin-yaml": "^5.1.0",
     "@storybook/addon-docs": "^11.0.4",
     "@storybook/addon-links": "^11.0.4",
     "@storybook/addon-themes": "^11.0.4",
