@@ -17,12 +17,18 @@ import (
 	"context"
 
 	"github.com/tektoncd/dashboard/pkg/logging"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 // Get installed version of the requested Tekton project
 func getVersion(r Resource, projectName string, namespace string) string {
 	configMap, err := r.K8sClient.CoreV1().ConfigMaps(namespace).Get(context.TODO(), projectName+"-info", metav1.GetOptions{})
+	// A missing ConfigMap means the project is not installed, and Triggers is optional
+	if apierrors.IsNotFound(err) && projectName == "triggers" {
+		logging.Log.Debug("Tekton Triggers is not installed")
+		return ""
+	}
 	if err != nil {
 		logging.Log.Errorf("Error getting the Tekton %s info ConfigMap: %s", projectName, err.Error())
 		return ""
@@ -56,7 +62,7 @@ func getTriggersVersion(r Resource, namespace string) string {
 	version := getVersion(r, "triggers", namespace)
 
 	if version == "" {
-		logging.Log.Error("Error getting the Tekton Triggers deployment version. Version is unknown")
+		logging.Log.Debug("Tekton Triggers deployment version is unknown")
 	}
 
 	return version
