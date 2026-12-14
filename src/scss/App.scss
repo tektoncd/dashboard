@@ -42,6 +42,7 @@ limitations under the License.
 @use '@tektoncd/dashboard-components/src/components/LogFormat/LogFormat';
 @use '@tektoncd/dashboard-components/src/components/Param/Param';
 @use '@tektoncd/dashboard-components/src/components/PipelineRuns/PipelineRuns';
+@use '@tektoncd/dashboard-components/src/components/PropertyFilter/PropertyFilter';
 @use '@tektoncd/dashboard-components/src/components/RunHeader/RunHeader';
 @use '@tektoncd/dashboard-components/src/components/Spinner/Spinner';
 @use '@tektoncd/dashboard-components/src/components/StatusIcon/StatusIcon';

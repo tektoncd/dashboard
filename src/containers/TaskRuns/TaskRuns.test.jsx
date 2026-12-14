@@ -61,6 +61,13 @@ const taskRuns = [
   }
 ];
 
+const filterPlaceholder = /labelKey:labelValue/;
+
+function typeFilter(input, value) {
+  fireEvent.change(input, { target: { value } });
+  fireEvent.keyDown(input, { key: 'Enter' });
+}
+
 describe('TaskRuns container', () => {
   beforeEach(() => {
     vi.spyOn(taskRunsAPI, 'useTaskRuns').mockImplementation(() => ({
@@ -69,7 +76,7 @@ describe('TaskRuns container', () => {
   });
 
   it('Duplicate label filters are prevented', async () => {
-    const { queryByText, getByPlaceholderText, getByText } = renderWithRouter(
+    const { getByRole, queryByText } = renderWithRouter(
       <TaskRunsContainer
         error={null}
         loading={false}
@@ -79,19 +86,17 @@ describe('TaskRuns container', () => {
     );
 
     const filterValue = 'baz:bam';
-    const filterInputField = getByPlaceholderText(/Input a label filter/);
-    fireEvent.change(filterInputField, { target: { value: filterValue } });
-    fireEvent.submit(getByText(/Input a label filter/i));
+    typeFilter(getByRole('combobox', { name: filterPlaceholder }), filterValue);
+    await waitFor(() => expect(queryByText(filterValue)).toBeTruthy());
 
-    expect(queryByText(filterValue)).toBeTruthy();
-
-    fireEvent.change(filterInputField, { target: { value: filterValue } });
-    fireEvent.submit(getByText(/Input a label filter/i));
-    expect(queryByText(/No duplicate filters allowed/i)).toBeTruthy();
+    typeFilter(getByRole('combobox', { name: filterPlaceholder }), filterValue);
+    await waitFor(() =>
+      expect(queryByText(/No duplicate filters allowed/i)).toBeTruthy()
+    );
   });
 
   it('An invalid filter value is disallowed and reported', async () => {
-    const { queryByText, getByPlaceholderText, getByText } = renderWithRouter(
+    const { getByRole, queryByText } = renderWithRouter(
       <TaskRunsContainer
         error={null}
         loading={false}
@@ -100,16 +105,14 @@ describe('TaskRuns container', () => {
       { path: paths.taskRuns.all(), route: urls.taskRuns.all() }
     );
 
-    const filterValue = 'baz=bam';
-    const filterInputField = getByPlaceholderText(/Input a label filter/);
-    fireEvent.change(filterInputField, { target: { value: filterValue } });
-    fireEvent.submit(getByText(/Input a label filter/i));
-
-    expect(
-      queryByText(
-        /Filters must be of the format labelKey:labelValue and contain accepted label characters/i
-      )
-    ).toBeTruthy();
+    typeFilter(getByRole('combobox', { name: filterPlaceholder }), 'baz:bam!');
+    await waitFor(() =>
+      expect(
+        queryByText(
+          /Filters must be of the format labelKey:labelValue and contain accepted label characters/i
+        )
+      ).toBeTruthy()
+    );
   });
 
   it('TaskRun actions are available when not in read-only mode', async () => {

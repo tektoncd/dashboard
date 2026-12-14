@@ -23,6 +23,7 @@ import {
   getErrorMessage,
   getFilters,
   getGenerateNamePrefixForRerun,
+  getLabelValues,
   getParams,
   getPlaceholderTaskRun,
   getStatus,
@@ -989,5 +990,22 @@ describe('taskRunHasWarning', () => {
         }
       })
     ).toBe(true);
+  });
+});
+
+describe('getLabelValues', () => {
+  it('should collect the sorted, distinct values of each label', () => {
+    expect(
+      getLabelValues([
+        { metadata: { labels: { event: 'push', sha: 'b' } } },
+        { metadata: { labels: { event: 'pull_request', sha: 'a' } } },
+        { metadata: { labels: { event: 'push' } } },
+        { metadata: {} }
+      ])
+    ).toEqual({ event: ['pull_request', 'push'], sha: ['a', 'b'] });
+  });
+
+  it('should handle no resources', () => {
+    expect(getLabelValues()).toEqual({});
   });
 });
