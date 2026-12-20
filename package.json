@@ -68,7 +68,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-storybook": "^11.0.7",
     "globals": "^17.15.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "msw": "^3.0.10",
     "prettier": "^3.10.2",
     "rollup-plugin-visualizer": "^7.3.0",
