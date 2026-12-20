@@ -18,6 +18,7 @@ import {
   CustomResourceDefinition,
   EventListener,
   ResourceList,
+  ScheduledTemplate,
   Trigger,
   TriggerBinding,
   TriggerTemplate
@@ -202,6 +203,41 @@ export default [
       isNamespaced: true,
       isResourceDetails: true,
       path: paths.triggerTemplates.byName()
+    }
+  },
+  {
+    path: paths.scheduledTemplates.all(),
+    element: <ResourceList />,
+    handle: {
+      group: triggersAPIGroup,
+      isNamespaced: true,
+      kind: 'scheduledtemplates',
+      path: paths.scheduledTemplates.all(),
+      resourceURL: urls.scheduledTemplates.byName,
+      title: 'ScheduledTemplates',
+      version: 'v1alpha1'
+    }
+  },
+  {
+    path: paths.scheduledTemplates.byNamespace(),
+    element: <ResourceList />,
+    handle: {
+      group: triggersAPIGroup,
+      isNamespaced: true,
+      kind: 'scheduledtemplates',
+      path: paths.scheduledTemplates.byNamespace(),
+      resourceURL: urls.scheduledTemplates.byName,
+      title: 'ScheduledTemplates',
+      version: 'v1alpha1'
+    }
+  },
+  {
+    path: paths.scheduledTemplates.byName(),
+    element: <ScheduledTemplate />,
+    handle: {
+      isNamespaced: true,
+      isResourceDetails: true,
+      path: paths.scheduledTemplates.byName()
     }
   },
   {

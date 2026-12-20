@@ -65,6 +65,25 @@ it('SideNav renders with triggers', async () => {
   expect(queryByText('TriggerBindings')).toBeTruthy();
 });
 
+it('SideNav renders ScheduledTemplates when the CRD is installed', async () => {
+  vi.spyOn(API, 'useIsTriggersInstalled').mockImplementation(() => true);
+  vi.spyOn(API, 'useIsScheduledTemplatesInstalled').mockImplementation(
+    () => true
+  );
+  const { findByText } = renderWithRouter(<SideNav expanded />);
+  expect(await findByText('ScheduledTemplates')).toBeTruthy();
+});
+
+it('SideNav does not render ScheduledTemplates when the CRD is missing', async () => {
+  vi.spyOn(API, 'useIsTriggersInstalled').mockImplementation(() => true);
+  vi.spyOn(API, 'useIsScheduledTemplatesInstalled').mockImplementation(
+    () => false
+  );
+  const { findByText, queryByText } = renderWithRouter(<SideNav expanded />);
+  await findByText('TriggerTemplates');
+  expect(queryByText('ScheduledTemplates')).toBeFalsy();
+});
+
 it('SideNav renders import in the default read-write mode', async () => {
   const { queryByText } = renderWithRouter(<SideNav expanded />);
   await waitFor(() => queryByText(/Import/i));
