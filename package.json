@@ -75,7 +75,7 @@
     "sass-embedded": "^1.109.0",
     "storybook": "^11.0.4",
     "storybook-addon-remix-react-router": "^8.0.0",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.0.0"
   },
   "_devEngines": {
