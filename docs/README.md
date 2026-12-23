@@ -28,7 +28,7 @@ It allows users to manage and view Tekton resource creation, execution, and comp
 
 Some of the features the Tekton Dashboard supports:
 - Realtime view of `PipelineRun` and `TaskRun` status and logs
-- Filter resources by label
+- Filter resources by label, choosing from the labels on the resources shown
 - View resource overview and YAML
 - Show resources for the whole cluster or limit visibility to a particular namespace
 - Import resources directly from a git repository
