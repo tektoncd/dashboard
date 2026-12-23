@@ -367,6 +367,131 @@ export const CustomColumns = {
   }
 };
 
+function getPipelinesAsCodeRun({
+  annotations,
+  minutesAgo,
+  name,
+  pipeline,
+  reason,
+  status
+}) {
+  const time = new Date(Date.now() - minutesAgo * 60 * 1000).toISOString();
+  const sender = annotations['pipelinesascode.tekton.dev/sender'];
+  return {
+    metadata: {
+      annotations,
+      creationTimestamp: time,
+      labels: {
+        'tekton.dev/pipeline': pipeline,
+        ...(sender && { 'pipelinesascode.tekton.dev/sender': sender })
+      },
+      name,
+      namespace: 'default',
+      uid: name
+    },
+    spec: { pipelineRef: { name: pipeline } },
+    status: {
+      conditions: [
+        { lastTransitionTime: time, reason, status, type: 'Succeeded' }
+      ],
+      startTime: time
+    }
+  };
+}
+
+export const PipelinesAsCode = () => (
+  <PipelineRuns
+    columns={['run', 'source', 'status', 'pipeline', 'time']}
+    createPipelineRunTimestamp={pipelineRun =>
+      getStatus(pipelineRun).lastTransitionTime ||
+      pipelineRun.metadata.creationTimestamp
+    }
+    getPipelineRunURL={({ namespace, pipelineRunName }) =>
+      `to-pipelineRun-${namespace}/${pipelineRunName}`
+    }
+    getPipelineRunsByPipelineURL={({ namespace, pipelineName }) =>
+      `to-pipeline-${namespace}/${pipelineName}`
+    }
+    pipelineRuns={[
+      getPipelinesAsCodeRun({
+        annotations: {
+          'pipelinesascode.tekton.dev/event-type': 'pull_request',
+          'pipelinesascode.tekton.dev/git-provider': 'github',
+          'pipelinesascode.tekton.dev/pull-request': '418',
+          'pipelinesascode.tekton.dev/repo-url':
+            'https://github.com/example-org/storefront',
+          'pipelinesascode.tekton.dev/sender': 'alice',
+          'pipelinesascode.tekton.dev/sha':
+            '3f9a1c27d4b84e0a9c51f2e6b7d8a9c0e1f2a3b4',
+          'pipelinesascode.tekton.dev/sha-title':
+            'Retry card payments after a gateway timeout',
+          'pipelinesascode.tekton.dev/sha-url':
+            'https://github.com/example-org/storefront/commit/3f9a1c27d4b84e0a9c51f2e6b7d8a9c0e1f2a3b4',
+          'pipelinesascode.tekton.dev/source-branch':
+            'retry-card-payments-after-gateway-timeout'
+        },
+        minutesAgo: 3,
+        name: 'storefront-pull-request-hvh4g',
+        pipeline: 'storefront-pull-request',
+        reason: 'Running',
+        status: 'Unknown'
+      }),
+      getPipelinesAsCodeRun({
+        annotations: {
+          'pipelinesascode.tekton.dev/event-type': 'Merge_Request',
+          'pipelinesascode.tekton.dev/git-provider': 'gitlab',
+          'pipelinesascode.tekton.dev/pull-request': '27',
+          'pipelinesascode.tekton.dev/repo-url':
+            'https://gitlab.com/example-group/inventory',
+          'pipelinesascode.tekton.dev/sender': 'bob',
+          'pipelinesascode.tekton.dev/sha':
+            'c0ffee12d4b84e0a9c51f2e6b7d8a9c0e1f2a3b4',
+          'pipelinesascode.tekton.dev/sha-title':
+            'Add price and brand filters to search',
+          'pipelinesascode.tekton.dev/sha-url':
+            'https://gitlab.com/example-group/inventory/-/commit/c0ffee12d4b84e0a9c51f2e6b7d8a9c0e1f2a3b4',
+          'pipelinesascode.tekton.dev/source-branch': 'search-filters'
+        },
+        minutesAgo: 25,
+        name: 'inventory-merge-request-37vkq',
+        pipeline: 'inventory-merge-request',
+        reason: 'Succeeded',
+        status: 'True'
+      }),
+      getPipelinesAsCodeRun({
+        annotations: {
+          'pipelinesascode.tekton.dev/branch': 'main',
+          'pipelinesascode.tekton.dev/event-type': 'push',
+          'pipelinesascode.tekton.dev/git-provider': 'github',
+          'pipelinesascode.tekton.dev/repo-url':
+            'https://github.com/example-org/storefront',
+          'pipelinesascode.tekton.dev/sender': 'carol',
+          'pipelinesascode.tekton.dev/sha':
+            '9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c',
+          'pipelinesascode.tekton.dev/sha-title':
+            'Round cart totals before applying discounts',
+          'pipelinesascode.tekton.dev/sha-url':
+            'https://github.com/example-org/storefront/commit/9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c'
+        },
+        minutesAgo: 61,
+        name: 'storefront-push-h3edv',
+        pipeline: 'storefront-push',
+        reason: 'Failed',
+        status: 'False'
+      }),
+      getPipelinesAsCodeRun({
+        annotations: {},
+        minutesAgo: 90,
+        name: 'nightly-release-x7k2p',
+        pipeline: 'nightly-release',
+        reason: 'Succeeded',
+        status: 'True'
+      })
+    ]}
+    selectedNamespace="default"
+  />
+);
+
 export const Empty = {
   args: {
     cancelPipelineRun: () => {},

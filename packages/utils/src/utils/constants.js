@@ -26,6 +26,20 @@ export const labels = {
   TRIGGER: 'triggers.tekton.dev/trigger'
 };
 
+export const pipelinesAsCodeKeys = {
+  BRANCH: 'pipelinesascode.tekton.dev/branch',
+  EVENT_TYPE: 'pipelinesascode.tekton.dev/event-type',
+  GIT_PROVIDER: 'pipelinesascode.tekton.dev/git-provider',
+  PULL_REQUEST: 'pipelinesascode.tekton.dev/pull-request',
+  REPO_URL: 'pipelinesascode.tekton.dev/repo-url',
+  REPOSITORY: 'pipelinesascode.tekton.dev/repository',
+  SENDER: 'pipelinesascode.tekton.dev/sender',
+  SHA: 'pipelinesascode.tekton.dev/sha',
+  SHA_TITLE: 'pipelinesascode.tekton.dev/sha-title',
+  SHA_URL: 'pipelinesascode.tekton.dev/sha-url',
+  SOURCE_BRANCH: 'pipelinesascode.tekton.dev/source-branch'
+};
+
 export const preferences = {
   CANCEL_STATUS_KEY: 'tkn-pipelinerun-cancel-status'
 };

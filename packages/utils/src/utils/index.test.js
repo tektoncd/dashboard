@@ -24,6 +24,7 @@ import {
   getFilters,
   getGenerateNamePrefixForRerun,
   getParams,
+  getPipelinesAsCodeInfo,
   getPlaceholderTaskRun,
   getStatus,
   getStatusFilter,
@@ -37,6 +38,28 @@ import {
   taskRunHasWarning,
   updateUnexecutedSteps
 } from '.';
+
+const pipelinesAsCodeRun = {
+  metadata: {
+    annotations: {
+      'pipelinesascode.tekton.dev/branch': 'main',
+      'pipelinesascode.tekton.dev/event-type': 'pull_request',
+      'pipelinesascode.tekton.dev/git-provider': 'github',
+      'pipelinesascode.tekton.dev/pull-request': '42',
+      'pipelinesascode.tekton.dev/repo-url': 'https://github.com/org/repo',
+      'pipelinesascode.tekton.dev/sender': 'octocat',
+      'pipelinesascode.tekton.dev/sha':
+        'a51d20c7847dde8998f810869aef1cad61e9b7e8',
+      'pipelinesascode.tekton.dev/sha-title':
+        'fix(inbox): keep drafts\n\nLonger description',
+      'pipelinesascode.tekton.dev/sha-url':
+        'https://github.com/org/repo/commit/a51d20c7847dde8998f810869aef1cad61e9b7e8',
+      'pipelinesascode.tekton.dev/source-branch': 'feature/inbox-drafts'
+    },
+    name: 'repo-build-abc12'
+  },
+  spec: {}
+};
 
 it('classNames', () => {
   expect(classNames('foo', 'bar')).toEqual('foo bar');
@@ -559,6 +582,61 @@ describe('getStatusFilter', () => {
     expect(navigate).toHaveBeenCalledWith(
       `${url}?labelSelector=${encodeURIComponent('foo2=bar2')}`
     );
+  });
+});
+
+describe('getPipelinesAsCodeInfo', () => {
+  it('should return null for a run not created by Pipelines-as-Code', () => {
+    expect(getPipelinesAsCodeInfo({ metadata: { name: 'run' } })).toBeNull();
+    expect(getPipelinesAsCodeInfo(undefined)).toBeNull();
+  });
+
+  it('should return the trigger details of a GitHub pull request run', () => {
+    expect(getPipelinesAsCodeInfo(pipelinesAsCodeRun)).toEqual({
+      branch: 'feature/inbox-drafts',
+      commitTitle: 'fix(inbox): keep drafts',
+      commitURL:
+        'https://github.com/org/repo/commit/a51d20c7847dde8998f810869aef1cad61e9b7e8',
+      eventType: 'pull_request',
+      pullRequest: '42',
+      pullRequestURL: 'https://github.com/org/repo/pull/42',
+      sender: 'octocat',
+      sha: 'a51d20c7847dde8998f810869aef1cad61e9b7e8'
+    });
+  });
+
+  it('should link GitLab merge requests', () => {
+    const run = {
+      metadata: {
+        annotations: {
+          ...pipelinesAsCodeRun.metadata.annotations,
+          'pipelinesascode.tekton.dev/git-provider': 'gitlab',
+          'pipelinesascode.tekton.dev/repo-url': 'https://gitlab.com/org/repo'
+        }
+      }
+    };
+    expect(getPipelinesAsCodeInfo(run).pullRequestURL).toEqual(
+      'https://gitlab.com/org/repo/-/merge_requests/42'
+    );
+  });
+
+  it('should fall back to the branch and ignore links that are not http(s)', () => {
+    const run = {
+      metadata: {
+        annotations: {
+          'pipelinesascode.tekton.dev/branch': 'main',
+          'pipelinesascode.tekton.dev/git-provider': 'github',
+          'pipelinesascode.tekton.dev/pull-request': '7',
+          'pipelinesascode.tekton.dev/repo-url': 'javascript:alert(1)',
+          'pipelinesascode.tekton.dev/sha': 'abc',
+          'pipelinesascode.tekton.dev/sha-url': 'javascript:alert(1)'
+        }
+      }
+    };
+    const info = getPipelinesAsCodeInfo(run);
+    expect(info.branch).toEqual('main');
+    expect(info.commitURL).toBeUndefined();
+    expect(info.pullRequestURL).toBeUndefined();
   });
 });
 
