@@ -20,6 +20,7 @@ import {
   getKubeAPI,
   getTektonPipelinesAPIVersion,
   tektonAPIGroup,
+  triggersAPIGroup,
   useCollection,
   useResource
 } from './utils';
@@ -33,6 +34,7 @@ export * from './eventListeners';
 export * from './extensions';
 export * from './pipelineRuns';
 export * from './pipelines';
+export * from './scheduledTemplates';
 export * from './serviceAccounts';
 export * from './taskRuns';
 export * from './tasks';
@@ -286,6 +288,21 @@ export function useIsReadOnly() {
 export function useIsTriggersInstalled() {
   const { data } = useProperties();
   return !!(data.triggersNamespace && data.triggersVersion);
+}
+
+export function useIsScheduledTemplatesInstalled() {
+  const isTriggersInstalled = useIsTriggersInstalled();
+  const { data } = useQuery({
+    queryKey: ['scheduledtemplates', 'installed'],
+    queryFn: () =>
+      getAPIResource({
+        group: triggersAPIGroup,
+        kind: 'scheduledtemplates',
+        version: 'v1alpha1'
+      }),
+    enabled: isTriggersInstalled
+  });
+  return isTriggersInstalled && !!data?.name;
 }
 
 export function useLogoutURL() {

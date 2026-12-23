@@ -33,6 +33,7 @@ import { Icons } from '@tektoncd/dashboard-components';
 import {
   useExtensions,
   useIsReadOnly,
+  useIsScheduledTemplatesInstalled,
   useIsTriggersInstalled,
   useSelectedNamespace,
   useTenantNamespaces
@@ -87,6 +88,7 @@ function SideNav({ expanded, showKubernetesResources = false }) {
 
   const isReadOnly = useIsReadOnly();
   const isTriggersInstalled = useIsTriggersInstalled();
+  const isScheduledTemplatesInstalled = useIsScheduledTemplatesInstalled();
 
   return (
     <Theme
@@ -162,6 +164,13 @@ function SideNav({ expanded, showKubernetesResources = false }) {
               {...getMenuItemProps(getPath(urls.triggerTemplates.all()))}
             >
               TriggerTemplates
+            </SideNavMenuItem>
+          )}
+          {isScheduledTemplatesInstalled && (
+            <SideNavMenuItem
+              {...getMenuItemProps(getPath(urls.scheduledTemplates.all()))}
+            >
+              ScheduledTemplates
             </SideNavMenuItem>
           )}
           {isTriggersInstalled && (

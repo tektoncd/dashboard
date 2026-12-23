@@ -509,6 +509,60 @@ it('other hooks that depend on useProperties', async () => {
   expect(isTriggersInstalledResult.current).toEqual(true);
 });
 
+describe('useIsScheduledTemplatesInstalled', () => {
+  const triggersProperties = {
+    triggersNamespace: 'fake_triggersNamespace',
+    triggersVersion: 'fake_triggersVersion'
+  };
+
+  it('returns true when the ScheduledTemplate CRD is served', async () => {
+    const queryClient = getQueryClient();
+    server.use(
+      http.get(/\/properties$/, () => HttpResponse.json(triggersProperties)),
+      http.get(/\/apis\/triggers.tekton.dev\/v1alpha1$/, () =>
+        HttpResponse.json({
+          resources: [{ name: 'interceptors' }, { name: 'scheduledtemplates' }]
+        })
+      )
+    );
+    const { result } = renderHook(
+      () => API.useIsScheduledTemplatesInstalled(),
+      { wrapper: getAPIWrapper({ queryClient }) }
+    );
+    await waitFor(() => expect(result.current).toBe(true));
+  });
+
+  it('returns false when the ScheduledTemplate CRD is not served', async () => {
+    const queryClient = getQueryClient();
+    server.use(
+      http.get(/\/properties$/, () => HttpResponse.json(triggersProperties)),
+      http.get(/\/apis\/triggers.tekton.dev\/v1alpha1$/, () =>
+        HttpResponse.json({ resources: [{ name: 'interceptors' }] })
+      )
+    );
+    const { result } = renderHook(
+      () => API.useIsScheduledTemplatesInstalled(),
+      { wrapper: getAPIWrapper({ queryClient }) }
+    );
+    await waitFor(() =>
+      expect(
+        queryClient.getQueryState(['scheduledtemplates', 'installed'])?.status
+      ).toBe('success')
+    );
+    expect(result.current).toBe(false);
+  });
+
+  it('returns false when Triggers is not installed', async () => {
+    const queryClient = getQueryClient();
+    server.use(http.get(/\/properties$/, () => HttpResponse.json({})));
+    const { result } = renderHook(
+      () => API.useIsScheduledTemplatesInstalled(),
+      { wrapper: getAPIWrapper({ queryClient }) }
+    );
+    expect(result.current).toBe(false);
+  });
+});
+
 it('useTenantNamespaces', async () => {
   const queryClient = getQueryClient();
 

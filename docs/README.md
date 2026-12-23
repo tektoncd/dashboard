@@ -44,6 +44,7 @@ Some of the features the Tekton Dashboard supports:
 - Discover our [releases](https://github.com/tektoncd/dashboard/blob/main/releases.md)
 - Try our [walk-throughs](./walkthrough/README.md) for more details on deploying and configuring the Tekton Dashboard for some common scenarios
 - Learn how to add additional resource types to the Tekton Dashboard using [extensions](./extensions.md)
+- See how the Tekton Dashboard displays Tekton Triggers [ScheduledTemplates](./scheduledtemplates.md)
 
 Version specific links are available in the [releases](https://github.com/tektoncd/dashboard/blob/main/releases.md) page and on the
 [Tekton website](https://tekton.dev/docs).
