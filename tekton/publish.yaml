@@ -80,7 +80,7 @@ spec:
     - name: IMAGES
   steps:
     - name: container-registry-auth
-      image: cgr.dev/chainguard/crane:latest-dev@sha256:019f5bfe5ad0093e5606eb1be94512b2addaa1030a55c494edbae68ad47e4604
+      image: cgr.dev/chainguard/crane:latest-dev@sha256:5c9cd47e45bd20bb6193d13eae952bc0746deee89bcf09142c9404ea3f3c0f85
       script: |
         #!/bin/sh
         set -ex
@@ -183,7 +183,7 @@ spec:
           ${PRESERVE_IMPORT_PATH} > /workspace/built_images
 
     - name: tag-images
-      image: cgr.dev/chainguard/crane:latest-dev@sha256:019f5bfe5ad0093e5606eb1be94512b2addaa1030a55c494edbae68ad47e4604
+      image: cgr.dev/chainguard/crane:latest-dev@sha256:5c9cd47e45bd20bb6193d13eae952bc0746deee89bcf09142c9404ea3f3c0f85
       script: |
         #!/bin/sh
         set -ex
