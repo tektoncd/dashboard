@@ -329,6 +329,22 @@ export function getStatusFilterHandler({ location, navigate }) {
   };
 }
 
+export function getLabelValues(resources = []) {
+  const valuesByKey = {};
+  resources.forEach(resource => {
+    Object.entries(resource?.metadata?.labels || {}).forEach(([key, value]) => {
+      valuesByKey[key] = valuesByKey[key] || new Set();
+      valuesByKey[key].add(value);
+    });
+  });
+  return Object.fromEntries(
+    Object.entries(valuesByKey).map(([key, values]) => [
+      key,
+      [...values].sort()
+    ])
+  );
+}
+
 /* istanbul ignore next */
 export function runMatchesStatusFilter({ run, statusFilter }) {
   if (!statusFilter) {
