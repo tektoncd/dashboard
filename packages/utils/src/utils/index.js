@@ -12,7 +12,7 @@ limitations under the License.
 */
 // Include .js extension in imports/exports to solve ES Modules and CommonJS
 // problem when importing dashboard-utils
-import { labels as labelConstants } from './constants.js';
+import { labels as labelConstants, pipelinesAsCodeKeys } from './constants.js';
 import { getStatus } from './status.js';
 
 export * from './constants.js';
@@ -326,6 +326,46 @@ export function getStatusFilterHandler({ location, navigate }) {
     }
     const browserURL = location.pathname.concat(`?${queryParams.toString()}`);
     navigate(browserURL);
+  };
+}
+
+function getHttpURL(value) {
+  return /^https?:\/\//i.test(value || '') ? value : undefined;
+}
+
+export function getPipelinesAsCodeInfo(run) {
+  const annotations = run?.metadata?.annotations || {};
+  const sha = annotations[pipelinesAsCodeKeys.SHA];
+  const sender = annotations[pipelinesAsCodeKeys.SENDER];
+  if (!sha && !sender) {
+    return null;
+  }
+
+  const pullRequest = annotations[pipelinesAsCodeKeys.PULL_REQUEST];
+  const repoURL = getHttpURL(annotations[pipelinesAsCodeKeys.REPO_URL]);
+  const provider = annotations[pipelinesAsCodeKeys.GIT_PROVIDER];
+  let pullRequestURL;
+  if (pullRequest && repoURL) {
+    if (provider === 'github') {
+      pullRequestURL = `${repoURL}/pull/${pullRequest}`;
+    } else if (provider === 'gitlab') {
+      pullRequestURL = `${repoURL}/-/merge_requests/${pullRequest}`;
+    }
+  }
+
+  return {
+    branch:
+      annotations[pipelinesAsCodeKeys.SOURCE_BRANCH] ||
+      annotations[pipelinesAsCodeKeys.BRANCH],
+    commitTitle: annotations[pipelinesAsCodeKeys.SHA_TITLE]
+      ?.split('\n')[0]
+      .trim(),
+    commitURL: getHttpURL(annotations[pipelinesAsCodeKeys.SHA_URL]),
+    eventType: annotations[pipelinesAsCodeKeys.EVENT_TYPE],
+    pullRequest,
+    pullRequestURL,
+    sender,
+    sha
   };
 }
 
