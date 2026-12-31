@@ -21,6 +21,7 @@ const namespace = 'fake_namespace';
 const pipelineName = 'fake_pipelineName';
 const pipelineRunName = 'fake_pipelineRunName';
 const runName = 'fake_runName';
+const scheduledTemplateName = 'fake_scheduledTemplateName';
 const stepActionName = 'fake_stepActionName';
 const taskName = 'fake_taskName';
 const taskRunName = 'fake_taskRunName';
@@ -243,6 +244,31 @@ describe('customRuns', () => {
 
 it('settings', () => {
   expect(urls.settings()).toEqual(generatePath(paths.settings()));
+});
+
+describe('scheduledTemplates', () => {
+  it('all', () => {
+    expect(urls.scheduledTemplates.all()).toEqual(
+      generatePath(paths.scheduledTemplates.all())
+    );
+  });
+
+  it('byName', () => {
+    expect(
+      urls.scheduledTemplates.byName({ name: scheduledTemplateName, namespace })
+    ).toEqual(
+      generatePath(paths.scheduledTemplates.byName(), {
+        name: scheduledTemplateName,
+        namespace
+      })
+    );
+  });
+
+  it('byNamespace', () => {
+    expect(urls.scheduledTemplates.byNamespace({ namespace })).toEqual(
+      generatePath(paths.scheduledTemplates.byNamespace(), { namespace })
+    );
+  });
 });
 
 describe('stepActions', () => {

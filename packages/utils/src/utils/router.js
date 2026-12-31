@@ -120,6 +120,17 @@ export const paths = {
       return byNamespace({ path: '/pipelines' });
     }
   },
+  scheduledTemplates: {
+    all() {
+      return '/scheduledtemplates';
+    },
+    byName() {
+      return byNamespace({ path: '/scheduledtemplates/:name' });
+    },
+    byNamespace() {
+      return byNamespace({ path: '/scheduledtemplates' });
+    }
+  },
   settings() {
     return '/settings';
   },
